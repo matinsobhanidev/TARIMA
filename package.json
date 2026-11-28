@@ -1,0 +1,39 @@
+
+{
+  "name": "jalali-calendar",
+  "version": "1.7.0",
+  "private": true,
+  "description": "TARIMA — تقویم شمسی، مناسبت‌ها و ویجت‌های دسکتاپ",
+  "main": "main.js",
+  "author": "Matin Sobhani",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.matin.jalalicalendar",
+    "productName": "TARIMA",
+    "files": [
+      "main.js",
+      "preload.js",
+      "reminders.js",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "koffi": "^2.9.0"
+  }
+}
